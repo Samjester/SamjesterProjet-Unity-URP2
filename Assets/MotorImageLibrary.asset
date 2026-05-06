@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: MotorImageLibrary
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 4649982844951484435
+  m_GuidHigh: 14897667242296961675
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5243437769314043440
+      m_GuidHigh: 15635370766332429223
+    m_SerializedTextureGuid:
+      m_GuidLow: 3095237125902780546
+      m_GuidHigh: 2558318483419010377
+    m_Size: {x: 0.21, y: 0.20419039}
+    m_SpecifySize: 1
+    m_Name: image
+    m_Texture: {fileID: 2800000, guid: 490948827dc42af44995812a1bf98023, type: 3}
