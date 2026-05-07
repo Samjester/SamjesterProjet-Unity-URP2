@@ -1,5 +1,5 @@
 using UnityEngine;
-using TMPro;
+using UnityEngine.InputSystem;
 
 public class ControlPoint : MonoBehaviour
 {
@@ -14,7 +14,14 @@ public class ControlPoint : MonoBehaviour
     public void OnTap()
     {
         if (infoPanel != null)
+        {
             infoPanel.SetActive(true);
+            Debug.Log("InfoPanel activé sur : " + pointName);
+        }
+        else
+        {
+            Debug.Log("InfoPanel est NULL sur : " + pointName);
+        }
         isHolding = true;
     }
 
@@ -22,8 +29,9 @@ public class ControlPoint : MonoBehaviour
     {
         if (!isHolding || isValidated) return;
 
-        if (Input.touchCount > 0 &&
-            Input.GetTouch(0).phase == TouchPhase.Stationary)
+        #if UNITY_EDITOR
+        if (Mouse.current != null && 
+            Mouse.current.leftButton.isPressed)
         {
             holdTime += Time.deltaTime;
             if (holdTime >= HOLD_DURATION)
@@ -33,6 +41,19 @@ public class ControlPoint : MonoBehaviour
         {
             holdTime = 0f;
         }
+        #else
+        if (Touchscreen.current != null && 
+            Touchscreen.current.primaryTouch.press.isPressed)
+        {
+            holdTime += Time.deltaTime;
+            if (holdTime >= HOLD_DURATION)
+                Validate();
+        }
+        else
+        {
+            holdTime = 0f;
+        }
+        #endif
     }
 
     void Validate()
@@ -41,5 +62,6 @@ public class ControlPoint : MonoBehaviour
         isHolding = false;
         GetComponent<Renderer>().material.color = Color.green;
         ScoreManager.Instance.AddPoint();
+        Debug.Log(pointName + " validé !");
     }
 }
